@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zpfw.top.basic.mapper.SignalDetailsMapper">
+    <update id="restore">
+        UPDATE  signal_details
+        SET del_flag ='0' WHERE 1 > 2
+        OR
+        id in
+        <foreach collection="ids" item="item" open="(" separator="," close=")">
+            #{item,jdbcType=BIGINT}
+        </foreach>
+    </update>
+
+</mapper>

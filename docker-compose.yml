@@ -1,0 +1,106 @@
+version: '3'
+services:
+  top-mysql:
+    build:
+      context: ./db
+    environment:
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_ROOT_PASSWORD: root
+    restart: always
+    container_name: top-mysql
+    image: top-mysql
+    ports:
+      - 33306:3306
+    networks:
+      - spring_cloud_default
+
+  top-redis:
+    image: registry.cn-hangzhou.aliyuncs.com/dockerhub_mirror/redis
+    ports:
+      - 36379:6379
+    restart: always
+    container_name: top-redis
+    hostname: top-redis
+    networks:
+      - spring_cloud_default
+
+  top-register:
+    build:
+      context: ./top-register
+    restart: always
+    ports:
+      - 8848:8848
+      - 9848:9848
+    container_name: top-register
+    hostname: top-register
+    image: top-register
+    networks:
+      - spring_cloud_default
+
+  top-gateway:
+    build:
+      context: ./top-gateway
+    restart: always
+    ports:
+      - 9999:9999
+    container_name: top-gateway
+    hostname: top-gateway
+    image: top-gateway
+    networks:
+      - spring_cloud_default
+
+  top-auth:
+    build:
+      context: ./top-auth
+    restart: always
+    container_name: top-auth
+    hostname: top-auth
+    image: top-auth
+    networks:
+      - spring_cloud_default
+
+  top-upms:
+    build:
+      context: ./top-upms/top-upms-biz
+    restart: always
+    container_name: top-upms
+    hostname: top-upms
+    image: top-upms
+    networks:
+      - spring_cloud_default
+
+  top-monitor:
+    build:
+      context: ./top-visual/top-monitor
+    restart: always
+    ports:
+      - 5001:5001
+    container_name: top-monitor
+    hostname: top-monitor
+    image: top-monitor
+    networks:
+      - spring_cloud_default
+
+  top-codegen:
+    build:
+      context: ./top-visual/top-codegen
+    restart: always
+    container_name: top-codegen
+    hostname: top-codegen
+    image: top-codegen
+    networks:
+      - spring_cloud_default
+
+  top-quartz:
+    build:
+      context: ./top-visual/top-quartz
+    restart: always
+    image: top-quartz
+    container_name: top-quartz
+    networks:
+      - spring_cloud_default
+
+networks:
+  spring_cloud_default:
+    name:  spring_cloud_default
+    driver: bridge

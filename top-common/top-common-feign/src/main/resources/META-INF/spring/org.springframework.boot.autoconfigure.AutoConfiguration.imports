@@ -1,0 +1,3 @@
+com.zpfw.top.common.feign.TopFeignAutoConfiguration
+com.zpfw.top.common.feign.sentinel.SentinelAutoConfiguration
+com.zpfw.top.common.feign.sentinel.handle.GlobalBizExceptionHandler

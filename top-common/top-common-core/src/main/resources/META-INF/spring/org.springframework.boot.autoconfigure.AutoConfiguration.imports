@@ -1,0 +1,6 @@
+com.zpfw.top.common.core.config.TaskExecutorConfiguration
+com.zpfw.top.common.core.config.JacksonConfiguration
+com.zpfw.top.common.core.config.RedisTemplateConfiguration
+com.zpfw.top.common.core.config.RestTemplateConfiguration
+com.zpfw.top.common.core.util.SpringContextHolder
+com.zpfw.top.common.core.config.WebMvcConfiguration

@@ -1,0 +1,100 @@
+spring:
+  cache:
+    type: redis # 缓存类型 Redis
+  data:
+    redis:
+      host: 192.168.3.66  # Redis地址
+      password: 123456 # Redis密码，没有留空
+      port: 6379
+      database: 9
+  # 数据库相关配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: zpfwyt005
+    url: jdbc:mysql://192.168.3.66:3306/official_website_manager?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true
+
+  mvc:
+    static-path-pattern: /** # 静态资源访问
+# 文件上传相关 支持阿里云、华为云、腾讯、minio
+file:
+  bucketName: master # 上文创建的桶名称
+  oss:
+    enable: true
+    endpoint: http://192.168.3.66:9000
+    access-key: admin # 上文创建的AK
+    secret-key: Admin@2026 # 上文创建的SK
+    expiry: 1 # redis 文件信息失效时间 天
+    breakpointTime: 1 # 分片地址失效时间 天
+
+## 登录配置
+security:
+  # 登录报文加密根密钥 ，必须是16位
+  encodeKey: thanks,top4cloud
+  # 跳过验证码校验的客户端
+  ignore-clients:
+    - test
+    - top
+
+# 配置文件加密根密码
+jasypt:
+  encryptor:
+    password: top  # 加密根密码
+    algorithm: PBEWithMD5AndDES  # 加密算法
+
+    iv-generator-classname: org.jasypt.iv.NoIvGenerator # 无向量生成器
+
+# swagger 配置
+swagger:
+  token-url: ${swagger.gateway}/admin/oauth2/token
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl #控制台输出完整sql
+only-office:
+  secret: zpfwcode
+  config:
+    document:
+      # 文档下载接口，使用需要在后端实现
+      url: http://192.168.1.228:9999/admin/only/office/download
+      permissions:
+        # 是否可以编辑
+        edit: true
+        print: false
+        download: true
+        # 是否可以填写表格，如果mode参数设置为edit，则填写表单仅对文档编辑器可用，默认值与edit或review参数值一致
+        fillForms: false
+        # 跟踪变化
+        review: true
+    editorConfig:
+      # onlyoffice回调地址，后端实现
+      callbackUrl: http://192.168.1.228:9999/admin/only/office/callbackToSaveFile
+      lang: zh-CN
+      coEditing:
+        mode: fast,
+        change: true
+      # 定制化配置
+      customization:
+        forcesave: true
+        autosave: false
+        comments: true
+        compactHeader: false
+        compactToolbar: false
+        compatibleFeatures: false
+        customer:
+          address: 测试地址
+          info: 目标数据资源库软件
+          logo: https://example.com/logo-big.png
+          logoDark: https://example.com/dark-logo-big.png
+          mail: xxx@xxx.com
+          name: xxxxx\u5E73\u53F0
+          phone: 123456789
+          www: www.example.com
+        features:
+          # 是否开启拼写检查
+          spellcheck:
+            mode: false
+            change: false
+      region: zh-CN
+    type: desktop
+
+

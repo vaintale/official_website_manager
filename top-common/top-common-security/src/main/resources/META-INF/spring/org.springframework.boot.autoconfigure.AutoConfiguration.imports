@@ -1,0 +1,7 @@
+com.zpfw.top.common.security.service.TopUserDetailsServiceImpl
+com.zpfw.top.common.security.service.TopAppUserDetailsServiceImpl
+com.zpfw.top.common.security.service.TopRedisOAuth2AuthorizationService
+com.zpfw.top.common.security.service.TopRedisOAuth2AuthorizationConsentService
+com.zpfw.top.common.security.component.TopSecurityInnerAspect
+com.zpfw.top.common.security.component.TopSecurityMessageSourceConfiguration
+com.zpfw.top.common.security.service.TopRemoteRegisteredClientRepository

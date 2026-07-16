@@ -1,0 +1,6 @@
+com.zpfw.top.admin.api.feign.RemoteClientDetailsService
+com.zpfw.top.admin.api.feign.RemoteDictService
+com.zpfw.top.admin.api.feign.RemoteLogService
+com.zpfw.top.admin.api.feign.RemoteParamService
+com.zpfw.top.admin.api.feign.RemoteTokenService
+com.zpfw.top.admin.api.feign.RemoteUserService

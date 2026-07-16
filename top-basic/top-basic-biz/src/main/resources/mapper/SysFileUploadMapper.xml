@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zpfw.top.basic.mapper.SysFileUploadMapper">
+
+<delete id="removeFinalByIds" parameterType="long">
+	DELETE FROM sys_file_upload WHERE 1>2 OR
+		id in
+	<foreach collection="ids" item="item" open="(" separator="," close=")">
+	#{item,jdbcType=BIGINT}
+	</foreach>
+	</delete>
+
+<update id="restore">
+	UPDATE  sys_file_upload
+	SET del_flag ='0' WHERE 1 > 2
+						 OR
+		id in
+	<foreach collection="ids" item="item" open="(" separator="," close=")">
+		#{item,jdbcType=BIGINT}
+	</foreach>
+</update>
+
+<select id="selectLimit7" resultType="java.util.Map">
+	SELECT count(id) as countNum, category_name, category_id
+	FROM sys_file_upload
+	WHERE del_flag = '0'
+	GROUP BY category_id
+	ORDER BY countNum DESC LIMIT 7
+</select>
+    <select id="getLable" resultType="java.lang.String">
+			select label from sys_dict_item where item_value =#{item}
+	</select>
+
+</mapper>
